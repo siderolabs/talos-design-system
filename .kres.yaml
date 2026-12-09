@@ -1,0 +1,30 @@
+---
+kind: auto.CI
+spec:
+  compileGHWorkflowsOnly: true
+---
+kind: common.Repository
+spec:
+  # The default license check only looks at .go files; this repo has none.
+  licenseChecks: []
+---
+kind: common.Gitattributes
+spec:
+  additionalContent:
+    - "# built from tokens/ by npm run build, collapsed in reviews"
+    - "dist/** linguist-generated=true"
+---
+kind: common.GHWorkflow
+spec:
+  jobs:
+    - name: default
+      runnerGroup: generic
+      buildxOptions:
+        enabled: true
+      steps:
+        - name: check
+          nonMakeStep: true
+          command: docker buildx build --target check --output type=cacheonly .
+        - name: test
+          nonMakeStep: true
+          command: docker buildx build --target test --output type=cacheonly .

@@ -3,6 +3,13 @@
   "version": "0.10.0",
   "description": "Design tokens and lint guardrails shared by every Talos product interface and the documentation site.",
   "license": "MPL-2.0",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.15.0",
+      "onFail": "warn"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/siderolabs/talos-design-system.git"
@@ -47,9 +54,9 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "postcss-html": "^2.0.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "postcss-html": "^2.0.1",
     "postcss-scss": "^4.0.9"
   },
   "peerDependencies": {
@@ -70,12 +77,12 @@
   },
   "devDependencies": {
     "@google/design.md": "^0.4.0",
-    "@types/node": "^24.19.1",
-    "eslint": "^9.39.5",
-    "playwright": "^1.63.0",
-    "stylelint": "^17.16.0",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "playwright": "^1.65.2",
+    "stylelint": "^18.2.0",
     "typescript": "^7.0.2",
-    "vue-eslint-parser": "^10.4.1"
+    "vue-eslint-parser": "^10.5.1"
   },
   "keywords": [
     "design-tokens",
